@@ -1,0 +1,49 @@
+name: Native C++ build
+
+on:
+  push:
+    paths:
+      - 'native/**'
+      - '.github/workflows/native.yml'
+  pull_request:
+    paths:
+      - 'native/**'
+      - '.github/workflows/native.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Windows x64 / Clang C++20
+    runs-on: windows-2022
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      LLVM_MINGW: llvm-mingw-20261215-ucrt-x86_64
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Download and verify LLVM-MinGW
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "$env:LLVM_MINGW.zip"
+          $url = "https://github.com/mstorsjo/llvm-mingw/releases/download/20261215/$env:LLVM_MINGW.zip"
+          curl.exe --fail --location --silent --show-error --retry 3 $url --output $archive
+          if ($LASTEXITCODE) { throw 'LLVM-MinGW download failed' }
+          $expected = '3a8a99a53ba23f48e8f9c41214e3170a97aeb1b0b7d9dd2eb4e2c514669a2797'
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne $expected) {
+            throw 'LLVM-MinGW checksum mismatch'
+          }
+          tar.exe -xf $archive -C $env:RUNNER_TEMP
+          if ($LASTEXITCODE) { throw 'LLVM-MinGW extraction failed' }
+
+      - name: Build and test the diagnostic parser
+        run: |
+          $compiler = Join-Path $env:RUNNER_TEMP "$env:LLVM_MINGW/bin/clang++.exe"
+          & $compiler --version
+          ./native/test.ps1 -Compiler $compiler
