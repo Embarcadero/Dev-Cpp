@@ -1,30 +1,40 @@
-# Dev-C++ native core
+# Dev-C++ for Windows x64
 
-This is the first standalone C++20 component of the migration. It has no Delphi,
-VCL or GUI dependency. The existing IDE still uses its Pascal implementation.
+This first C++20 desktop build edits one UTF-8 C++ file at a time. It uses
+Windows controls and LLVM-MinGW. The executable starts without a compiler.
+It has no project manager, debugger or interactive console yet.
 
-## Test on Windows
+## Run
 
-Use PowerShell 7 and LLVM-MinGW with clang++ on PATH, or pass the path to
-clang++.exe with `-Compiler`. From the repository root run
+Launch native/build/devcpp.exe. The initial document contains a small example.
+Save it as a .cpp file, then use F7 to compile or F5 to compile and run.
+The output pane shows compiler messages, program output and exit codes.
+The editor selects the first recognized error line in the current file.
 
-```powershell
-./native/test.ps1
-```
+Use Ctrl+N, Ctrl+O and Ctrl+S for New, Open and Save. Saving uses UTF-8 and
+Windows line endings. Open files up to 4 MiB. Build and Run save edits to disk.
+Programs execute with your account permissions in the source directory.
+Only run trusted code. Input is closed, output is shown after completion
+(up to 256 KiB per process), and each process has a 60-second timeout.
+The sample binary is temporary.
 
-The script builds in a temporary directory and runs the fixtures. It then
-compiles an intentionally broken file and checks that the parser recognizes
-the compiler's actual error, including its location. No IDE installation is required.
+## Compiler
 
-## Compiler output
+Download [LLVM-MinGW for Windows x64](https://github.com/mstorsjo/llvm-mingw/releases/tag/20261215)
+and extract the llvm-mingw-20261215-ucrt-x86_64 archive into
+%LOCALAPPDATA%\DevCppOpen\tools. For other locations, set DEVCPP_CXX to
+the absolute path of bin\clang++.exe before starting the editor.
 
-[parse_diagnostic](core/diagnostic.hpp) extracts file, line, column, severity
-and message from one plain-text line. It covers common GCC and Clang messages,
-include traces and the windres.exe prefix handled by
-[TCompiler.ProcessOutput](../Source/Compiler.pas). Disable color in compiler output.
-Keep the original build log, including lines that return no diagnostic.
-Error counts, localization and UI formatting belong to the caller.
+## Build from source
 
-The tests cover a subset of legacy behavior. They do not establish parity
-with a running Delphi build. The next integration point is a build runner
-that captures stdout and stderr and feeds complete lines to the parser.
+From the repository root in PowerShell 7 run
+
+    ./native/build.ps1
+    ./native/test.ps1 -Compiler "$env:LOCALAPPDATA\DevCppOpen\tools\llvm-mingw-20261215-ucrt-x86_64\bin\clang++.exe"
+
+Both scripts accept -Compiler with the full path to clang++.exe.
+The build script creates native/build/devcpp.exe and starts it with
+--smoke-test. The hidden editor saves, builds and runs the sample, then
+checks error selection on invalid source. The separate parser suite checks
+diagnostic fixtures and live Clang output. GitHub Actions runs both before
+publishing devcpp-windows-x64.

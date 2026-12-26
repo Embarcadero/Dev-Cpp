@@ -42,8 +42,23 @@ jobs:
           tar.exe -xf $archive -C $env:RUNNER_TEMP
           if ($LASTEXITCODE) { throw 'LLVM-MinGW extraction failed' }
 
-      - name: Build and test the diagnostic parser
+      - name: Build devcpp.exe and smoke-test the editor
         run: |
           $compiler = Join-Path $env:RUNNER_TEMP "$env:LLVM_MINGW/bin/clang++.exe"
           & $compiler --version
+          ./native/build.ps1 -Compiler $compiler
+
+      - name: Test the diagnostic parser
+        run: |
+          $compiler = Join-Path $env:RUNNER_TEMP "$env:LLVM_MINGW/bin/clang++.exe"
           ./native/test.ps1 -Compiler $compiler
+
+      - name: Upload Windows executable
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: devcpp-windows-x64
+          path: |
+            native/build/devcpp.exe
+            native/README.md
+            LICENSE
+          if-no-files-found: error
