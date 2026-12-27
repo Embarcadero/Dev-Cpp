@@ -667,7 +667,7 @@ object EnviroForm: TEnviroForm
           'Glossy'
           'Calypso'
           'Flat UI Light'
-          'Material Patterns Blue')
+          'Light')
         ParentCtl3D = False
         TabOrder = 2
         OnClick = ListBoxStyleClick

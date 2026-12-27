@@ -24,7 +24,7 @@ interface
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, StdCtrls, Spin, ExtCtrls, ExtDlgs, Buttons,
-  CheckLst, Grids, ValEdit, ComCtrls, vcl.Themes, Vcl.BaseImageCollection,
+  CheckLst, Grids, ValEdit, ComCtrls, Vcl.BaseImageCollection,
   Vcl.ImageCollection, Vcl.VirtualImage, System.ImageList, Vcl.ImgList;
 
 type
@@ -205,8 +205,6 @@ begin
     //Set Delphi Style
     StyleChange := ListBoxStyle.ItemIndex <> devData.Style;
     Style := ListBoxStyle.ItemIndex;
-    if Style > 0 then
-      TStyleManager.TrySetStyle(cDelphiStyle[Style]);
   end;
 
   MainForm.Font.Name := devData.InterfaceFont;
@@ -239,6 +237,8 @@ end;
 
 procedure TEnviroForm.ListBoxStyleClick(Sender: TObject);
 begin
+  if (ListBoxStyle.ItemIndex < 0) or (ListBoxStyle.ItemIndex > High(cDelphiStyle)) then
+    Exit;
   if devData.Style = 0 then
   begin
     Panel1.Visible := false;
