@@ -164,15 +164,6 @@ Coordinates=128,232,53,58
 [(TMenuItem)]
 Coordinates=892,276,88,36
 
-[SVGImageList]
-Coordinates=747,551,97,36
-
-[SVGVirtualImageList]
-Coordinates=420,571,134,36
-
-[SVGImageCollection]
-Coordinates=892,56,134,36
-
 []
 Coordinates=559,571,91,36
 

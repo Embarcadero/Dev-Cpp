@@ -118,6 +118,9 @@
         <DelphiCompile Include="$(MainSource)">
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
+        <RcCompile Include="PackmanIcons.rc">
+            <Form>PackmanIcons.res</Form>
+        </RcCompile>
         <DCCReference Include="FastMM5.pas"/>
         <DCCReference Include="InstallWizards.pas">
             <Form>InstallWizard</Form>

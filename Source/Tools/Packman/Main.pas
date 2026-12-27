@@ -7,8 +7,7 @@ uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, Menus, StdCtrls, ComCtrls, ExtCtrls, ToolWin, Buttons,
   ShellAPI, ImgList, IniFiles, System.ImageList, Vcl.BaseImageCollection,
-  Vcl.ImageCollection, Vcl.VirtualImageList, SVGIconImageList,
-  SVGIconImageListBase, SVGIconVirtualImageList, SVGIconImageCollection, SVGColor,
+  Vcl.ImageCollection, Vcl.VirtualImageList,
   Vcl.Styles.Hooks,
   Vcl.Styles.Utils.Menus, //Style Popup and Shell Menus (class #32768)
   Vcl.Styles.Utils.Forms, //Style dialogs box (class #32770)
@@ -81,9 +80,6 @@ type
     StylesMenu: TMenuItem;
     VirtualImageList: TVirtualImageList;
     ImageCollection: TImageCollection;
-    SVGImageCollection: TSVGIconImageCollection;
-    SVGVirtualImageList: TSVGIconVirtualImageList;
-    SVGImageList: TSVGIconImageList;
     procedure Label5Click(Sender: TObject);
     procedure Exit1Click(Sender: TObject);
     procedure View1Click(Sender: TObject);
@@ -109,13 +105,11 @@ type
     procedure Reload;
     procedure SetStyle(SelStyleName: string);
     procedure ReadDevCStyle(styleparam: string);
+    procedure CreateSVGImages(IconColor: TColor);
     procedure SetColorIconTheme;
   public
     { Public declarations }
   end;
-  const
-    cDelphiStyle: array[0..3] of string = ('Windows', 'Windows10','Windows10 SlateGray','Windows10 Blue Whale');
-    cSVGColor: array[0..3] of string = ('None', 'clGrayText','clMoneyGreen','clSkyBlue'); //
 
 var
   MainForm: TMainForm;
@@ -124,7 +118,8 @@ implementation
 
 uses
   InstallWizards, PackmanUtils, RemoveForms, VerifyForms, AboutForms,
-  PackmanExitCodesU, Vcl.Themes; //, Config;
+  PackmanExitCodesU, Vcl.Themes, SVGInterfaces, SVGIconImageCollection,
+  SVGIconVirtualImageList, SVGIconImageList;
 
 {$R *.dfm}
 
@@ -498,49 +493,70 @@ begin
 end;
 
 procedure TMainForm.ReadDevCStyle(styleparam: string);
+const
+  StyleNames: array[0..3] of string = ('Windows', 'Windows10',
+    'Windows10 SlateGray', 'Windows10 Blue Whale');
+  IconColors: array[1..3] of TColor = (clGrayText, clMoneyGreen, clSkyBlue);
 var
   Style: Integer;
-  StyleName: string;
-  IconColor:string;
 begin
-    if styleparam = '' then
-      Style := 0
-    else
-    begin
-      try
-        Style := StrToInt(styleparam);
-      except
-      end;
-    end;
-    case Style of
-      0: begin
-        StyleName := 'Windows';
-        SetColorIconTheme;
-        end;
-      1: begin
-        StyleName := 'Windows10';
-        IconColor := 'clGrayText';
-      end;
-      2: begin
-        StyleName := 'Windows10 SlateGray';
-        IconColor := 'clMoneyGreen';
-      end;
-      3: begin
-        StyleName := 'Windows10 Blue Whale';
-        IconColor := 'clSkyBlue';
-      end;
-      else begin
-        StyleName := 'Windows10';
-        IconColor := 'clGrayText';
-      end;
-    end;
+  Style := StrToIntDef(styleparam, 0);
+  if (Style < Low(StyleNames)) or (Style > High(StyleNames)) then
+    Style := 1;
 
-  TStyleManager.TrySetStyle(StyleName);
-  if Style > 0 then
+  TStyleManager.TrySetStyle(StyleNames[Style]);
+  if Style = 0 then
+    SetColorIconTheme
+  else
+    CreateSVGImages(IconColors[Style]);
+end;
+
+procedure TMainForm.CreateSVGImages(IconColor: TColor);
+var
+  Icons: TSVGIconImageCollection;
+  CommandImages: TSVGIconVirtualImageList;
+  PackageImages: TSVGIconImageList;
+
+  function LoadSVG(const ResourceName: string): ISVG;
+  var
+    Stream: TResourceStream;
   begin
-    SVGVirtualImageList.FixedColor := StringToColor(cSVGColor[Style]);
-    SVGImageList.FixedColor := StringToColor(cSVGColor[Style]);
+    Stream := TResourceStream.Create(HInstance, ResourceName, RT_RCDATA);
+    try
+      Result := GlobalSVGFactory.NewSvg;
+      Result.LoadFromStream(Stream);
+    finally
+      Stream.Free;
+    end;
   end;
+
+begin
+  // The toolbar and menu ImageIndex values in Main.dfm use this order.
+  Icons := TSVGIconImageCollection.Create(Self);
+  Icons.Add(LoadSVG('SVG_INSTALL'), 'iconsnew-04-2');
+  Icons.Add(LoadSVG('SVG_REMOVE'), 'iconsnew-31');
+  Icons.Add(LoadSVG('SVG_ABOUT_BUTTON'), 'icons-232');
+  Icons.Add(LoadSVG('SVG_EXIT'), 'iconsnew-01');
+  Icons.Add(LoadSVG('SVG_HELP'), 'icons-233');
+  Icons.Add(LoadSVG('SVG_COPY'), 'iconsnew-43');
+  Icons.Add(LoadSVG('SVG_VERIFY'), 'iconsnew-11');
+  Icons.Add(LoadSVG('SVG_RELOAD'), 'iconsnew-10');
+  Icons.Add(LoadSVG('SVG_ABOUT_MENU'), 'icons-234');
+
+  CommandImages := TSVGIconVirtualImageList.Create(Self);
+  CommandImages.Size := ScaleValue(18);
+  CommandImages.Scaled := True;
+  CommandImages.FixedColor := IconColor;
+  CommandImages.ImageCollection := Icons;
+  ToolBar1.Images := CommandImages;
+  MainMenu1.Images := CommandImages;
+
+  PackageImages := TSVGIconImageList.Create(Self);
+  PackageImages.Size := ScaleValue(20);
+  PackageImages.Scaled := True;
+  PackageImages.FixedColor := IconColor;
+  PackageImages.Add(LoadSVG('SVG_PACKAGE'), 'icons-237');
+  Packages.LargeImages := PackageImages;
 end;
 
 procedure TMainForm.SetColorIconTheme;

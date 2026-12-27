@@ -34,7 +34,6 @@ object MainForm: TMainForm
     ButtonWidth = 46
     Caption = 'ToolBar1'
     Customizable = True
-    Images = SVGVirtualImageList
     Indent = 3
     ShowCaptions = True
     TabOrder = 0
@@ -44,7 +43,6 @@ object MainForm: TMainForm
       Hint = 'Install a package...'
       Caption = 'Install'
       ImageIndex = 0
-      ImageName = 'iconsnew-04-2'
       OnClick = InstallPackage1Click
     end
     object VerifyBtn: TToolButton
@@ -54,7 +52,6 @@ object MainForm: TMainForm
       Caption = 'Verify'
       Enabled = False
       ImageIndex = 6
-      ImageName = 'iconsnew-11'
       OnClick = Verify1Click
     end
     object RemoveBtn: TToolButton
@@ -64,7 +61,6 @@ object MainForm: TMainForm
       Caption = 'Remove'
       Enabled = False
       ImageIndex = 1
-      ImageName = 'iconsnew-31'
       OnClick = Remove1Click
     end
     object ToolButton1: TToolButton
@@ -72,7 +68,6 @@ object MainForm: TMainForm
       Top = 0
       Width = 8
       Caption = 'ToolButton1'
-      ImageName = 'Item3'
       Style = tbsSeparator
     end
     object HelpButton: TToolButton
@@ -81,7 +76,6 @@ object MainForm: TMainForm
       Hint = 'Display help message'
       Caption = 'Help'
       ImageIndex = 4
-      ImageName = 'icons-233'
       OnClick = Help2Click
     end
     object AboutBtn: TToolButton
@@ -90,7 +84,6 @@ object MainForm: TMainForm
       Hint = 'About Package Manager'
       Caption = 'About'
       ImageIndex = 2
-      ImageName = 'icons-232'
       OnClick = About1Click
     end
     object ToolButton2: TToolButton
@@ -98,7 +91,6 @@ object MainForm: TMainForm
       Top = 0
       Width = 8
       Caption = 'ToolButton2'
-      ImageName = 'Item3'
       Style = tbsSeparator
     end
     object ExitBtn: TToolButton
@@ -107,7 +99,6 @@ object MainForm: TMainForm
       Hint = 'Exit this application.'
       Caption = 'Exit'
       ImageIndex = 3
-      ImageName = 'iconsnew-01'
       OnClick = Exit1Click
     end
   end
@@ -321,7 +312,6 @@ object MainForm: TMainForm
     HotTrackStyles = [htUnderlineHot]
     HoverTime = 100000000
     IconOptions.AutoArrange = True
-    LargeImages = SVGImageList
     SortType = stText
     TabOrder = 2
     OnSelectItem = PackagesSelectItem
@@ -338,7 +328,6 @@ object MainForm: TMainForm
       end>
   end
   object MainMenu1: TMainMenu
-    Images = SVGVirtualImageList
     Left = 312
     Top = 296
     object Package1: TMenuItem
@@ -347,7 +336,6 @@ object MainForm: TMainForm
         Caption = '&Install Package...'
         Hint = 'Install a package...'
         ImageIndex = 0
-        ImageName = 'iconsnew-04-2'
         ShortCut = 16463
         OnClick = InstallPackage1Click
       end
@@ -359,7 +347,6 @@ object MainForm: TMainForm
         Enabled = False
         Hint = 'Check for missing files in the selected package entry.'
         ImageIndex = 6
-        ImageName = 'iconsnew-11'
         ShortCut = 32854
         OnClick = Verify1Click
       end
@@ -368,7 +355,6 @@ object MainForm: TMainForm
         Enabled = False
         Hint = 'Remove the selected package.'
         ImageIndex = 1
-        ImageName = 'iconsnew-31'
         ShortCut = 16449
         OnClick = Remove1Click
       end
@@ -379,7 +365,6 @@ object MainForm: TMainForm
         Caption = 'Re&load Database'
         Hint = 'Reload package database.'
         ImageIndex = 7
-        ImageName = 'iconsnew-10'
         ShortCut = 116
         OnClick = ReloadDatabase1Click
       end
@@ -390,7 +375,6 @@ object MainForm: TMainForm
         Caption = 'E&xit'
         Hint = 'Exit this application.'
         ImageIndex = 3
-        ImageName = 'iconsnew-01'
         ShortCut = 16465
         OnClick = Exit1Click
       end
@@ -425,7 +409,6 @@ object MainForm: TMainForm
         Caption = '&Help'
         Hint = 'Display help message'
         ImageIndex = 4
-        ImageName = 'icons-233'
         ShortCut = 112
         OnClick = Help2Click
       end
@@ -436,7 +419,6 @@ object MainForm: TMainForm
         Caption = '&About...'
         Hint = 'About Package Manager'
         ImageIndex = 8
-        ImageName = 'icons-234'
         OnClick = About1Click
       end
     end
@@ -2056,190 +2038,5 @@ object MainForm: TMainForm
       end>
     Left = 400
     Top = 248
-  end
-  object SVGImageCollection: TSVGIconImageCollection
-    SVGIconItems = <
-      item
-        IconName = 'iconsnew-04-2'
-        SVGText = 
-          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18"><tit' +
-          'le>iconsnew</title><g id="e2b33ac2-f8e3-4e96-afd8-1935341140a4" ' +
-          'data-name="Layer 1"><path d="M5.72,1.46v.7h8v-.7a.7.7,0,0,0-.7-.' +
-          '7H5A.7.7,0,0,1,5.72,1.46ZM12.87.78a.78.78,0,0,0-.39.18A.74.74,0,' +
-          '0,1,12.87.78Z" style="fill:#7daca8"/><path d="M16.54.76H13a.7.7,' +
-          '0,0,1,.7.7v.7h2.16V15.85H13.68v.7a.71.71,0,0,1-.7.7h3.56a.7.7,0,' +
-          '0,0,.7-.7V1.46A.7.7,0,0,0,16.54.76Z" style="fill:#7daca8"/><path' +
-          ' d="M12.28,7.16H5.72v-5H4.32v5.7a.7.7,0,0,0,.7.7h8a.7.7,0,0,0,.7' +
-          '-.7V2.16h-1.4Z" style="fill:#7daca8"/><path d="M13,17.24a.7.7,0,' +
-          '0,0,.7-.7v-.69h0V13a.7.7,0,0,0-.7-.7H5a.7.7,0,0,0-.7.7v2.89H2.15' +
-          'V2.16H5.72v-.7A.7.7,0,0,0,5,.76H1.45a.7.7,0,0,0-.7.7V16.55a.71.7' +
-          '1,0,0,0,.7.7H5a.69.69,0,0,1-.44-.17.68.68,0,0,0,.44.16.72.72,0,0' +
-          ',0,.47-.18.73.73,0,0,1-.47.19h8a.66.66,0,0,1-.41-.15A.72.72,0,0,' +
-          '0,13,17.24ZM4.92.78A.64.64,0,0,0,4.48,1,.64.64,0,0,1,4.92.78Zm.8' +
-          ',15.77a.68.68,0,0,1-.17.43.69.69,0,0,0,.17-.44v-.69h0v-2.2h6.56v' +
-          '2.19H5.72Z" style="fill:#7daca8"/></g></svg>'
-      end
-      item
-        IconName = 'iconsnew-31'
-        SVGText = 
-          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18"><tit' +
-          'le>iconsnew</title><g id="a6f4211f-6346-4737-a7ad-1b4a055a1aa7" ' +
-          'data-name="Layer 1"><path d="M14.52,6.31H4.23a.68.68,0,0,0-.52.2' +
-          '3.7.7,0,0,0-.18.54L4.5,17a.69.69,0,0,0,.69.63h8.36a.7.7,0,0,0,.7' +
-          '-.63l1-9.91a.69.69,0,0,0-.69-.77Zm-1.6,9.91H5.83L5,7.71h8.75Z" s' +
-          'tyle="fill:#7daca8"/><path d="M12.22,3.1v-2a.7.7,0,0,0-.7-.7H7.1' +
-          'a.7.7,0,0,0-.7.7v2H2.76V4.5H16V3.1ZM7.8,1.78h3V2.84h-3Z" style="' +
-          'fill:#7daca8"/><polygon points="8.34 14.69 7.71 9.25 6.75 9.25 7' +
-          '.37 14.69 8.34 14.69" style="fill:#7daca8"/><polygon points="12.' +
-          '04 9.25 11.06 9.25 10.44 14.69 11.41 14.69 12.04 9.25" style="fi' +
-          'll:#7daca8"/></g></svg>'
-      end
-      item
-        IconName = 'icons-232'
-        SVGText = 
-          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18"><tit' +
-          'le>icons</title><g id="b82c209f-1741-47fa-bad2-3477ca30f4e3" dat' +
-          'a-name="Layer 1"><path d="M4.37.33l1,2a.26.26,0,0,0,.18.13l2.23.' +
-          '32a.24.24,0,0,1,.13.41L6.29,4.78A.23.23,0,0,0,6.22,5L6.6,7.2a.24' +
-          '.24,0,0,1-.35.25l-2-1a.24.24,0,0,0-.23,0l-2,1a.24.24,0,0,1-.35-.' +
-          '25L2.09,5A.23.23,0,0,0,2,4.78L.41,3.21A.24.24,0,0,1,.54,2.8l2.23' +
-          '-.32A.26.26,0,0,0,3,2.35l1-2A.25.25,0,0,1,4.37.33Z" style="fill:' +
-          '#7daca8"/><path d="M14.06.33l1,2a.26.26,0,0,0,.18.13l2.23.32a.24' +
-          '.24,0,0,1,.13.41L16,4.78a.23.23,0,0,0-.07.21l.38,2.21a.24.24,0,0' +
-          ',1-.35.25l-2-1a.24.24,0,0,0-.23,0l-2,1a.24.24,0,0,1-.35-.25L11.7' +
-          '8,5a.23.23,0,0,0-.07-.21L10.1,3.21a.24.24,0,0,1,.13-.41l2.23-.32' +
-          'a.26.26,0,0,0,.18-.13l1-2A.25.25,0,0,1,14.06.33Z" style="fill:#7' +
-          'daca8"/><path d="M4.37,10.65l1,2a.29.29,0,0,0,.18.13l2.23.32a.24' +
-          '.24,0,0,1,.13.41L6.29,15.09a.26.26,0,0,0-.07.22l.38,2.21a.24.24,' +
-          '0,0,1-.35.25l-2-1a.24.24,0,0,0-.23,0l-2,1a.24.24,0,0,1-.35-.25l.' +
-          '38-2.21A.26.26,0,0,0,2,15.09L.41,13.53a.24.24,0,0,1,.13-.41l2.23' +
-          '-.32A.29.29,0,0,0,3,12.67l1-2A.24.24,0,0,1,4.37,10.65Z" style="f' +
-          'ill:#7daca8"/><path d="M14.06,10.65l1,2a.29.29,0,0,0,.18.13l2.23' +
-          '.32a.24.24,0,0,1,.13.41L16,15.09a.26.26,0,0,0-.07.22l.38,2.21a.2' +
-          '4.24,0,0,1-.35.25l-2-1a.24.24,0,0,0-.23,0l-2,1a.24.24,0,0,1-.35-' +
-          '.25l.38-2.21a.26.26,0,0,0-.07-.22L10.1,13.53a.24.24,0,0,1,.13-.4' +
-          '1l2.23-.32a.29.29,0,0,0,.18-.13l1-2A.24.24,0,0,1,14.06,10.65Z" s' +
-          'tyle="fill:#7daca8"/></g></svg>'
-      end
-      item
-        IconName = 'iconsnew-01'
-        SVGText = 
-          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18"><tit' +
-          'le>iconsnew</title><g id="e98d17e9-30e9-4cb8-b6a3-d995cb48a885" ' +
-          'data-name="Layer 1"><path d="M9.9,16.27H1.82V1.73H9.9V5.41h1.4V1' +
-          'a.7.7,0,0,0-.7-.7H1.12a.7.7,0,0,0-.7.7V17a.7.7,0,0,0,.7.7H10.6a.' +
-          '7.7,0,0,0,.7-.7V12.83H9.9Z" style="fill:#7daca8"/><path d="M17.5' +
-          '3,8.48,13.72,5.35a.24.24,0,0,0-.39.18V8.3H4.72V9.7h8.61v2.77a.24' +
-          '.24,0,0,0,.41.17l3.8-3.8A.25.25,0,0,0,17.53,8.48Z" style="fill:#' +
-          '7daca8"/></g></svg>'
-      end
-      item
-        IconName = 'icons-233'
-        SVGText = 
-          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18"><tit' +
-          'le>icons</title><g id="a1676f58-39dc-4d41-92fd-de340dc904be" dat' +
-          'a-name="Layer 1"><path d="M16.57,6.52l-.08,0L15.9,4.43a.48.48,0,' +
-          '0,0-.2-.26L16,3.56a.66.66,0,0,0,0-.68.69.69,0,0,0-.6-.34H6.29a.6' +
-          '8.68,0,0,0-.59.33L.66,11a.07.07,0,0,0,0,0A2.43,2.43,0,0,0,.13,12' +
-          '.5a2.31,2.31,0,0,0,2.21,2.39h10a.7.7,0,0,0,.61-.36l3.94-7.06A.7.' +
-          '7,0,0,0,16.57,6.52ZM11.12,12h0l.07.26H2.6V12ZM2.6,13.49v-.21h8.9' +
-          '1l.06.21Zm12.59-7.9-3.12,6L12,11.24,15.11,5.3ZM6.68,3.94h7.56L10' +
-          '.7,10.63H2.52ZM1.6,12.13v.76a1.23,1.23,0,0,1-.07-.39A1.16,1.16,0' +
-          ',0,1,1.6,12.13Z" style="fill:#7daca8"/></g></svg>'
-      end
-      item
-        IconName = 'iconsnew-43'
-        SVGText = 
-          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18"><tit' +
-          'le>iconsnew</title><g id="a1ccc4e9-9abc-4b62-b3b5-c8ec24aee259" ' +
-          'data-name="Layer 1"><path d="M16.85,4H11.69V1A.71.71,0,0,0,11,.3' +
-          'H1.15a.7.7,0,0,0-.7.7V15.13a.7.7,0,0,0,.7.7h5.3V17a.71.71,0,0,0,' +
-          '.7.7h9.7a.7.7,0,0,0,.7-.7V4.7A.7.7,0,0,0,16.85,4Zm-10.4.7v9.73H1' +
-          '.85V1.7h8.43V4H7.15A.71.71,0,0,0,6.45,4.7Zm9.7,11.6H7.85V5.4h8.3' +
-          'Z" style="fill:#7daca8"/></g></svg>'
-      end
-      item
-        IconName = 'iconsnew-11'
-        SVGText = 
-          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18"><tit' +
-          'le>iconsnew</title><g id="e72c5102-429f-4dda-b11f-4e2fd7c0f45d" ' +
-          'data-name="Layer 1"><path d="M14.19,12a4.94,4.94,0,0,0-.25-6.29V' +
-          '1a.71.71,0,0,0-.7-.7H1.85a.7.7,0,0,0-.7.7V17a.7.7,0,0,0,.7.7H13.' +
-          '24a.7.7,0,0,0,.7-.7V13.73l2.21,2.2,1-1Zm-1.65,4.29h-10V1.72h10V4' +
-          '.61a5,5,0,1,0,0,8.79Zm0-4.57a3.52,3.52,0,0,1-2.3.85,3.57,3.57,0,' +
-          '0,1,0-7.13,3.56,3.56,0,0,1,2.3,6.28Z" style="fill:#7daca8"/></g>' +
-          '</svg>'
-      end
-      item
-        IconName = 'iconsnew-10'
-        SVGText = 
-          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18"><tit' +
-          'le>iconsnew</title><g id="a2740536-19cb-44ea-b137-94909fe8f504" ' +
-          'data-name="Layer 1"><path d="M17.75,7.4,12.11,2.76a.35.35,0,0,0-' +
-          '.58.27V7H5.91A5.52,5.52,0,0,0,.4,12.49v4H2.8v-4A3.12,3.12,0,0,1,' +
-          '5.91,9.37h5.62v4a.36.36,0,0,0,.61.25l5.64-5.64A.35.35,0,0,0,17.7' +
-          '5,7.4Z" style="fill:#7daca8"/></g></svg>'
-      end
-      item
-        IconName = 'icons-234'
-        SVGText = 
-          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18"><tit' +
-          'le>icons</title><g id="a35b85c8-eeb3-49cd-88b6-3cc278b1200c" dat' +
-          'a-name="Layer 1"><path d="M4.35,17.36a1.16,1.16,0,0,1-.71-.23A1.' +
-          '19,1.19,0,0,1,3.16,16l.78-4.56L.63,8.17a1.19,1.19,0,0,1-.3-1.23,' +
-          '1.18,1.18,0,0,1,1-.82l4.57-.67L7.92,1.31a1.21,1.21,0,0,1,2.16,0h' +
-          '0l2.05,4.14,4.57.67a1.18,1.18,0,0,1,1,.82,1.19,1.19,0,0,1-.3,1.2' +
-          '3L14.06,11.4,14.84,16a1.2,1.2,0,0,1-1.75,1.26L9,15.07,4.91,17.22' +
-          'A1.14,1.14,0,0,1,4.35,17.36ZM1.9,7.45l3.1,3a1.19,1.19,0,0,1,.34,' +
-          '1.06L4.61,15.8l3.83-2a1.17,1.17,0,0,1,1.12,0l3.83,2-.73-4.27A1.1' +
-          '9,1.19,0,0,1,13,10.47l3.1-3-4.28-.63a1.17,1.17,0,0,1-.9-.65L9,2.' +
-          '29,7.08,6.17a1.21,1.21,0,0,1-.9.66Zm10.27-1.9h0Z" style="fill:#7' +
-          'daca8"/></g></svg>'
-      end>
-    Left = 560
-    Top = 248
-  end
-  object SVGVirtualImageList: TSVGIconVirtualImageList
-    Size = 18
-    ImageCollection = SVGImageCollection
-    Scaled = True
-    Left = 560
-    Top = 296
-  end
-  object SVGImageList: TSVGIconImageList
-    Size = 20
-    SVGIconItems = <
-      item
-        IconName = 'icons-237'
-        SVGText = 
-          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30.83 30.83' +
-          '"><title>icons</title><g id="ad6b0dc1-f159-4c5d-a1a1-0bfb7c891e2' +
-          'c" data-name="Layer 1"><path d="M28,8.21a.65.65,0,0,0,0-.13l-2.6' +
-          '3-5.4a.7.7,0,0,0-.42-.37.73.73,0,0,0-.56.07L21.53,4.06h0L19.81,3' +
-          'h0l1.44-.84a.71.71,0,0,0,.33-.77A.72.72,0,0,0,21,.87L15.46.48a.6' +
-          '6.66,0,0,0-.41.1L3.17,7.77l0,0a.69.69,0,0,0-.34.6V22.81a.71.71,0' +
-          ',0,0,.34.6l11.91,7.21a.68.68,0,0,0,.36.1.73.73,0,0,0,.35-.09h0l1' +
-          '1.91-7.21a.71.71,0,0,0,.34-.6V8.39A.57.57,0,0,0,28,8.21ZM24.41,4' +
-          'l2,4.15L15.71,14.6l-2-4.26ZM15.59,1.89l3,.22L9.26,7.48l-3.09.11Z' +
-          'm-6.11,7a.75.75,0,0,0,.33-.1l8.6-5h0l1.75,1.05h0L12.42,9.46a.71.' +
-          '71,0,0,0-.28.9l1.63,3.43L5.87,9ZM4.2,9.63,14.71,16v4.23H8.6a.41.' +
-          '41,0,0,0-.41.42v4.19l-4-2.41ZM16.11,23h.26v.77H14.86v.95h1.85v.7' +
-          '7H13.94V21.38h2.7v.79H14.86V23Zm-3,.43a2.77,2.77,0,0,1-.13.91,1.' +
-          '69,1.69,0,0,1-.39.65,1.67,1.67,0,0,1-.61.37,2.16,2.16,0,0,1-.78.' +
-          '13H10V21.38h1.13a2.49,2.49,0,0,1,.8.12,1.81,1.81,0,0,1,.63.37,1.' +
-          '84,1.84,0,0,1,.4.63A2.73,2.73,0,0,1,13.13,23.41Zm7.22-.6-.79,2.6' +
-          '6H18.45l-1.23-4.09h1l.38,1.48.11.43a6.13,6.13,0,0,1,.16.65c.05.2' +
-          '1.1.43.16.66h0c.06-.23.12-.45.17-.66s.1-.42.16-.65l.49-1.91h.93Z' +
-          'm-5.64,3.82v2.15l-3.55-2.15Zm1.4,2.15V26.63h3.56Zm10.52-6.36-4,2' +
-          '.41V20.64a.42.42,0,0,0-.42-.42H16.11V16L26.63,9.63Z" style="fill' +
-          ':#7daca8"/><path d="M11.89,22.4a.75.75,0,0,0-.34-.21,1.44,1.44,0' +
-          ',0,0-.43-.06H11v2.59h.15a1.44,1.44,0,0,0,.43-.06.79.79,0,0,0,.34' +
-          '-.23,1.16,1.16,0,0,0,.22-.4,2.25,2.25,0,0,0,.08-.63,2.08,2.08,0,' +
-          '0,0-.08-.6A1.16,1.16,0,0,0,11.89,22.4Z" style="fill:#7daca8"/></' +
-          'g></svg>'
-      end>
-    Scaled = True
-    Left = 560
-    Top = 352
   end
 end

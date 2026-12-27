@@ -26,6 +26,7 @@ uses
   Config in 'Config.pas';
 
 {$R *.res}
+{$R 'PackmanIcons.res' 'PackmanIcons.rc'}
 
 begin
   Application.Initialize;
