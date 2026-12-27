@@ -1,0 +1,28 @@
+schemaVersion: 1
+
+dependencies:
+  nsis:
+    version: "3.13"
+    hostOS: windows
+    format: zip
+    url: https://github.com/tauri-apps/binary-releases/releases/download/nsis-3.13/nsis-3.13.zip
+    sha256: "ba63dffc4410ee89193e1cb5a41989991bd77c61068da17e3156d136b7b0b3d8"
+    executable: makensis.exe
+    # The root launcher delegates to Bin/makensis.exe. Check the Unicode
+    # plugins, Modern UI and solid LZMA stub used by the Windows installers.
+    requiredFiles:
+      - nsisconf.nsh
+      - Bin/makensis.exe
+      - Bin/zlib1.dll
+      - Include/MUI2.nsh
+      - Include/LogicLib.nsh
+      - Include/Sections.nsh
+      - Include/WinMessages.nsh
+      - Contrib/Modern UI 2/MUI2.nsh
+      - Contrib/Language files/English.nlf
+      - Contrib/Language files/English.nsh
+      - Contrib/UIs/modern.exe
+      - Plugins/x86-unicode/LangDLL.dll
+      - Plugins/x86-unicode/nsDialogs.dll
+      - Plugins/x86-unicode/System.dll
+      - Stubs/lzma_solid-x86-unicode

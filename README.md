@@ -63,19 +63,35 @@ Run the script again with `-CheckOnly`. Once it reports that all dependencies ar
 
 ## Distribution tooling
 
-Only distribution scripts that read YAML need the parser. Import [DistributionYaml.psm1](scripts/DistributionYaml.psm1)
-and call `Read-DistributionYaml -Path <file>` with a UTF-8 file containing one YAML mapping.
-On first use, PowerShellGet saves the pinned version of `powershell-yaml` from PSGallery
-under `build\dependencies\` in this checkout. Subsequent reads work offline.
-
-To prepare the cache ahead of time or verify it without downloading anything, run these commands from the repository root.
+Run [Install-DistributionDependencies.ps1](scripts/Install-DistributionDependencies.ps1)
+from the repository root to prepare the local YAML parser and, on Windows, the portable
+NSIS compiler. Neither dependency is needed to build the IDE in Delphi.
 
 ```powershell
+# Install missing dependencies or repair a managed NSIS installation.
 .\scripts\Install-DistributionDependencies.ps1
+
+# Check installed files without downloading or writing anything.
 .\scripts\Install-DistributionDependencies.ps1 -CheckOnly
+
+# Install from the cached ZIP with the local YAML parser already available.
+.\scripts\Install-DistributionDependencies.ps1 -Offline
 ```
 
-If Windows PowerShell 5.1 prompts for a NuGet provider, you can prepare the cache with PowerShell 7 and use it from either shell.
+On Windows, [dependencies.yaml](installer/dependencies.yaml) pins NSIS 3.13 and its
+SHA-256. The script verifies the ZIP under `build/downloads/nsis/` before extracting
+it to `build/dependencies/nsis/3.13/`. It checks the compiler, required includes,
+Unicode plugins and installer stub against an installation record. A failed check
+or installation returns exit code 1. The script leaves the system PATH unchanged.
+
+To check the local compiler version on Windows, run
+`.\build\dependencies\nsis\3.13\makensis.exe /VERSION`.
+
+Scripts that only need YAML can import [DistributionYaml.psm1](scripts/DistributionYaml.psm1)
+and call `Read-DistributionYaml -Path <file>` with a UTF-8 file containing one YAML mapping.
+On first use, PowerShellGet saves the pinned version of `powershell-yaml` from PSGallery
+under `build/dependencies/`. If Windows PowerShell 5.1 prompts for a NuGet provider,
+you can prepare the cache with PowerShell 7 and use it from either shell.
 
 ### Installing compiler toolchains
 

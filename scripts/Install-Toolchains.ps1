@@ -130,7 +130,8 @@ function Install-Distribution([string]$Id, $Spec, [string]$Destination) {
 $failed = 0
 try {
     if ($Force -and $CheckOnly) { throw '-Force cannot be used with -CheckOnly.' }
-    Import-Module (Join-Path $PSScriptRoot 'DistributionYaml.psm1') -Scope Local
+    # A long-running shell can retain the helper from an earlier checkout.
+    Import-Module (Join-Path $PSScriptRoot 'DistributionYaml.psm1') -Scope Local -Force
     Import-Module (Join-Path $PSScriptRoot 'ToolchainArchives.psm1') -Scope Local
     $manifest = Join-Path $repo 'installer/toolchains.yaml'
     # The YAML parser defines module-local aliases. Keep these out of the
