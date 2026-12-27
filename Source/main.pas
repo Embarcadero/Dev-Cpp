@@ -273,8 +273,6 @@ type
     InsertBtn: TToolButton;
     ToggleBtn: TToolButton;
     GotoBtn: TToolButton;
-    CppParser: TCppParser;
-    CodeCompletion: TCodeCompletion;
     N22: TMenuItem;
     Swapheadersource1: TMenuItem;
     N23: TMenuItem;
@@ -282,7 +280,6 @@ type
     InsertItem: TMenuItem;
     SyntaxCheckItem: TMenuItem;
     actSyntaxCheck: TAction;
-    Shortcuts: TdevShortcuts;
     actConfigdevShortcuts: TAction;
     ConfiguredevShortcuts1: TMenuItem;
     DateTimeMenuItem: TMenuItem;
@@ -334,7 +331,6 @@ type
     DebugPopup: TPopupMenu;
     AddwatchPop: TMenuItem;
     RemoveWatchPop: TMenuItem;
-    FileMonitor: TdevFileMonitor;
     actFileProperties: TAction;
     N35: TMenuItem;
     N1: TMenuItem;
@@ -488,8 +484,6 @@ type
     N37: TMenuItem;
     DuplicateLine1: TMenuItem;
     DeleteLine1: TMenuItem;
-    CppPreprocessor: TCppPreprocessor;
-    CppTokenizer: TCppTokenizer;
     actBrowserViewIncludes: TAction;
     mnuBrowserViewInclude: TMenuItem;
     actMoveSelUp: TAction;
@@ -572,7 +566,6 @@ type
     SpeedButton3: TSpeedButton;
     SpeedButton4: TSpeedButton;
     RichEdit0: TRichEdit;
-    ClassBrowser: TClassBrowser;
     ConsolePanel: TPanel;
     CMDSpeedButton: TSpeedButton;
     PSSpeedButton: TSpeedButton;
@@ -920,6 +913,8 @@ type
     fLogOutputRawData: TStringList;
     fCriticalSection: TCriticalSection; // protects fFilesToOpen
     fFilesToOpen: TStringList; // files to open on show
+    procedure CreateRuntimeComponents;
+    procedure BindDataModuleImages;
     function ParseToolParams(s: String): String;
     procedure BuildBookMarkMenus;
     procedure SetHints;
@@ -970,6 +965,14 @@ type
     procedure PageControlCloseButtonMouseUp(Sender: TObject;
       Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
   public
+    FileMonitor: TdevFileMonitor;
+    Shortcuts: TdevShortcuts;
+    CppTokenizer: TCppTokenizer;
+    CppPreprocessor: TCppPreprocessor;
+    CppParser: TCppParser;
+    CodeCompletion: TCodeCompletion;
+    ClassBrowser: TClassBrowser;
+
     procedure CloseTabProc(Sender: TObject);
     procedure ScanActiveProject;
     procedure UpdateCompilerList;
@@ -6239,10 +6242,107 @@ begin
   TrackPopupMenu(GotoBookmarksItem.Handle, TPM_LEFTALIGN or TPM_LEFTBUTTON, pt.x, pt.y, 0, Self.Handle, nil);
 end;
 
+procedure TMainForm.CreateRuntimeComponents;
+begin
+  // Keep the main form usable without installing the Dev-C++ design-time packages.
+  FileMonitor := TdevFileMonitor.Create(Self);
+  FileMonitor.Name := 'FileMonitor';
+  // The monitor receives file notifications through its window handle.
+  FileMonitor.SetBounds(0, 0, 0, 0);
+  FileMonitor.Parent := Self;
+  FileMonitor.OnNotifyChange := FileMonitorNotifyChange;
+
+  Shortcuts := TdevShortcuts.Create(Self);
+  Shortcuts.Name := 'Shortcuts';
+
+  CppTokenizer := TCppTokenizer.Create(Self);
+  CppTokenizer.Name := 'CppTokenizer';
+  CppPreprocessor := TCppPreprocessor.Create(Self);
+  CppPreprocessor.Name := 'CppPreprocessor';
+  CppParser := TCppParser.Create(Self);
+  CppParser.Name := 'CppParser';
+  CppParser.Enabled := True;
+  CppParser.OnStartParsing := CppParserStartParsing;
+  CppParser.OnEndParsing := CppParserEndParsing;
+
+  CodeCompletion := TCodeCompletion.Create(Self);
+  CodeCompletion.Name := 'CodeCompletion';
+  CodeCompletion.Parser := CppParser;
+  CodeCompletion.Color := clWhite;
+  CodeCompletion.MinWidth := 256;
+  CodeCompletion.MinHeight := 128;
+  CodeCompletion.OnResize := CodeCompletionResize;
+
+  ClassBrowser := TClassBrowser.Create(Self);
+  ClassBrowser.Name := 'ClassBrowser';
+  ClassBrowser.Parent := LeftClassSheet;
+  ClassBrowser.Align := alClient;
+  ClassBrowser.ReadOnly := True;
+  ClassBrowser.Indent := 0;
+  ClassBrowser.TabOrder := 0;
+  ClassBrowser.PopupMenu := BrowserPopup;
+  ClassBrowser.BorderStyle := bsNone;
+  ClassBrowser.MultiSelectStyle := [];
+  ClassBrowser.TabVisible := False;
+  ClassBrowser.ShowFilter := sfAll;
+  ClassBrowser.OnSelect := ClassBrowserSelect;
+  ClassBrowser.Parser := CppParser;
+
+  ClassBrowser.ItemImages.Globals := 0;
+  ClassBrowser.ItemImages.Classes := 1;
+  ClassBrowser.ItemImages.VariablePrivate := 2;
+  ClassBrowser.ItemImages.VariableProtected := 3;
+  ClassBrowser.ItemImages.VariablePublic := 4;
+  ClassBrowser.ItemImages.MethodPrivate := 5;
+  ClassBrowser.ItemImages.MethodProtected := 6;
+  ClassBrowser.ItemImages.MethodPublic := 7;
+  ClassBrowser.ItemImages.InheritedMethodProtected := 8;
+  ClassBrowser.ItemImages.InheritedVariableProtected := 9;
+  ClassBrowser.ItemImages.InheritedMethodPublic := 10;
+  ClassBrowser.ItemImages.InheritedVariablePublic := 11;
+end;
+
+procedure TMainForm.BindDataModuleImages;
+begin
+  // References to dmMain in main.dfm also load its SynEdit and SVG components in the designer.
+  ActionList.Images := dmMain.MenuImages_NewLook;
+  MainMenu.Images := dmMain.MenuImages_NewLook;
+  MessageControl.Images := dmMain.MenuImages_NewLook;
+  DDebugBtn.Images := dmMain.MenuImages_NewLook;
+  StopExecBtn.Images := dmMain.MenuImages_NewLook;
+
+  tbMain.Images := dmMain.MenuImages_NewLook;
+  tbCompile.Images := dmMain.MenuImages_NewLook;
+  tbProject.Images := dmMain.MenuImages_NewLook;
+  tbEdit.Images := dmMain.MenuImages_NewLook;
+  tbSearch.Images := dmMain.MenuImages_NewLook;
+  tbSpecials.Images := dmMain.MenuImages_NewLook;
+
+  LeftPageControl.Images := dmMain.ProjectImage_NewLook;
+  ProjectView.Images := dmMain.ProjectImage_NewLook;
+  ClassBrowser.Images := dmMain.ClassImages;
+  DebugView.Images := dmMain.MenuImages_NewLook;
+
+  UnitPopup.Images := dmMain.MenuImages_NewLook;
+  ProjectPopup.Images := dmMain.MenuImages_NewLook;
+  BrowserPopup.Images := dmMain.MenuImages_NewLook;
+  DebugPopup.Images := dmMain.MenuImages_NewLook;
+  FolderPopup.Images := dmMain.MenuImages_NewLook;
+
+  ImageEmbarcadero.ImageCollection := dmMain.EMBTImageCollection;
+  ButtonNewDocument.Images := dmMain.SVGIconImageWelcomeScreen;
+  ButtonOpenDocument.Images := dmMain.SVGIconImageWelcomeScreen;
+  ButtonOptions.Images := dmMain.SVGIconImageWelcomeScreen;
+  ButtonChangeTheme.Images := dmMain.SVGImageListMenuStyle;
+  ButtonChangeFont.Images := dmMain.SVGImageListMenuStyle;
+  ButtonChangeLanguage.Images := dmMain.SVGImageListMenuStyle;
+end;
+
 procedure TMainForm.FormCreate(Sender: TObject);
 
 begin
   fFirstShow := true;
+  CreateRuntimeComponents;
 
   // Backup PATH variable
   devDirs.OriginalPath := GetEnvironmentVariable('PATH');
@@ -6377,6 +6477,7 @@ begin
 
   // Create datamod
   dmMain := TdmMain.Create(Self);
+  BindDataModuleImages;
   with dmMain do begin
     MRUMenu := ClearhistoryItem;
     MRUClick := Self.MRUClick;

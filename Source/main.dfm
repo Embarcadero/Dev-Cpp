@@ -189,7 +189,6 @@ object MainForm: TMainForm
     Height = 169
     ActivePage = tsConsole
     Align = alBottom
-    Images = dmMain.MenuImages_NewLook
     MultiLine = True
     PopupMenu = MessagePopup
     TabOrder = 2
@@ -409,7 +408,6 @@ object MainForm: TMainForm
           Width = 112
           Height = 25
           Action = actDebug
-          Images = dmMain.MenuImages_NewLook
         end
         object StopExecBtn: TSpeedButton
           Left = 4
@@ -417,7 +415,6 @@ object MainForm: TMainForm
           Width = 112
           Height = 25
           Action = actStopExecute
-          Images = dmMain.MenuImages_NewLook
         end
         object lblEvaluate: TLabel
           Left = 4
@@ -668,7 +665,6 @@ object MainForm: TMainForm
       Caption = 'Main'
       EdgeInner = esNone
       EdgeOuter = esNone
-      Images = dmMain.MenuImages_NewLook
       ParentShowHint = False
       ShowHint = True
       TabOrder = 0
@@ -731,7 +727,6 @@ object MainForm: TMainForm
       Caption = 'Compile and Run'
       EdgeInner = esNone
       EdgeOuter = esNone
-      Images = dmMain.MenuImages_NewLook
       ParentShowHint = False
       ShowHint = True
       TabOrder = 1
@@ -814,7 +809,6 @@ object MainForm: TMainForm
       Caption = 'Project'
       EdgeInner = esNone
       EdgeOuter = esNone
-      Images = dmMain.MenuImages_NewLook
       ParentShowHint = False
       ShowHint = True
       TabOrder = 2
@@ -855,7 +849,6 @@ object MainForm: TMainForm
       Caption = 'Edit'
       EdgeInner = esNone
       EdgeOuter = esNone
-      Images = dmMain.MenuImages_NewLook
       ParentShowHint = False
       ShowHint = True
       TabOrder = 3
@@ -883,7 +876,6 @@ object MainForm: TMainForm
       Caption = 'Search'
       EdgeInner = esNone
       EdgeOuter = esNone
-      Images = dmMain.MenuImages_NewLook
       ParentShowHint = False
       ShowHint = True
       TabOrder = 4
@@ -929,7 +921,6 @@ object MainForm: TMainForm
       Caption = 'Specials'
       EdgeInner = esNone
       EdgeOuter = esNone
-      Images = dmMain.MenuImages_NewLook
       ParentShowHint = False
       ShowHint = True
       TabOrder = 5
@@ -1041,13 +1032,6 @@ object MainForm: TMainForm
     ParentFont = True
     UseSystemFont = False
   end
-  object FileMonitor: TdevFileMonitor
-    Left = 112
-    Top = 152
-    Width = 0
-    Height = 0
-    OnNotifyChange = FileMonitorNotifyChange
-  end
   object LeftPageControl: TPageControl
     Left = 0
     Top = 56
@@ -1055,7 +1039,6 @@ object MainForm: TMainForm
     Height = 441
     ActivePage = LeftProjectSheet
     Align = alLeft
-    Images = dmMain.ProjectImage_NewLook
     TabOrder = 1
     OnChange = LeftPageControlChange
     object LeftProjectSheet: TTabSheet
@@ -1075,7 +1058,6 @@ object MainForm: TMainForm
         DragMode = dmAutomatic
         HideSelection = False
         HotTrack = True
-        Images = dmMain.ProjectImage_NewLook
         Indent = 19
         MultiSelect = True
         MultiSelectStyle = [msControlSelect, msShiftSelect]
@@ -1096,37 +1078,6 @@ object MainForm: TMainForm
     object LeftClassSheet: TTabSheet
       Caption = 'Classes'
       ImageIndex = -1
-      object ClassBrowser: TClassBrowser
-        Left = 0
-        Top = 0
-        Width = 201
-        Height = 407
-        Align = alClient
-        Images = dmMain.ClassImages
-        ReadOnly = True
-        Indent = 0
-        TabOrder = 0
-        PopupMenu = BrowserPopup
-        BorderStyle = bsNone
-        MultiSelectStyle = []
-        ShowFilter = sfAll
-        OnSelect = ClassBrowserSelect
-        Parser = CppParser
-        ItemImages.Globals = 0
-        ItemImages.Classes = 1
-        ItemImages.VariablePrivate = 2
-        ItemImages.VariableProtected = 3
-        ItemImages.VariablePublic = 4
-        ItemImages.MethodPrivate = 5
-        ItemImages.MethodProtected = 6
-        ItemImages.MethodPublic = 7
-        ItemImages.InheritedMethodProtected = 8
-        ItemImages.InheritedMethodPublic = 10
-        ItemImages.InheritedVariableProtected = 9
-        ItemImages.InheritedVariablePublic = 11
-        ShowInheritedMembers = False
-        TabVisible = False
-      end
     end
     object LeftDebugSheet: TTabSheet
       Caption = 'Debug'
@@ -1141,7 +1092,6 @@ object MainForm: TMainForm
         BevelOuter = bvNone
         BorderStyle = bsNone
         ChangeDelay = 1
-        Images = dmMain.MenuImages_NewLook
         Indent = 19
         MultiSelectStyle = []
         PopupMenu = DebugPopup
@@ -4321,7 +4271,6 @@ object MainForm: TMainForm
           Width = 139
           Height = 23
           Align = alCustom
-          ImageCollection = dmMain.EMBTImageCollection
           ImageWidth = 0
           ImageHeight = 0
           ImageIndex = 0
@@ -4485,7 +4434,6 @@ object MainForm: TMainForm
           ImageIndex = 0
           ImageName = 'iconsnew-02'
           ImageMargins.Top = 10
-          Images = dmMain.SVGIconImageWelcomeScreen
           ParentBiDiMode = False
           ParentDoubleBuffered = False
           TabOrder = 0
@@ -4502,7 +4450,6 @@ object MainForm: TMainForm
           ImageIndex = 1
           ImageName = 'iconsnew-03'
           ImageMargins.Top = 10
-          Images = dmMain.SVGIconImageWelcomeScreen
           TabOrder = 1
           WordWrap = True
           OnClick = actOpenExecute
@@ -4517,7 +4464,6 @@ object MainForm: TMainForm
           ImageIndex = 2
           ImageName = 'icons-231'
           ImageMargins.Top = 10
-          Images = dmMain.SVGIconImageWelcomeScreen
           TabOrder = 2
           WordWrap = True
           OnClick = actCompOptionsExecute
@@ -4541,7 +4487,6 @@ object MainForm: TMainForm
           Font.Style = []
           ImageIndex = 80
           ImageName = 'icons-227'
-          Images = dmMain.SVGImageListMenuStyle
           ParentBiDiMode = False
           ParentDoubleBuffered = False
           ParentFont = False
@@ -4567,7 +4512,6 @@ object MainForm: TMainForm
           Font.Style = []
           ImageIndex = 81
           ImageName = 'icons-228'
-          Images = dmMain.SVGImageListMenuStyle
           ParentBiDiMode = False
           ParentDoubleBuffered = False
           ParentFont = False
@@ -4593,7 +4537,6 @@ object MainForm: TMainForm
           Font.Style = []
           ImageIndex = 82
           ImageName = 'icons-230'
-          Images = dmMain.SVGImageListMenuStyle
           ParentBiDiMode = False
           ParentDoubleBuffered = False
           ParentFont = False
@@ -4714,7 +4657,6 @@ object MainForm: TMainForm
   end
   object MainMenu: TMainMenu
     AutoLineReduction = maManual
-    Images = dmMain.MenuImages_NewLook
     Left = 206
     Top = 79
     object FileMenu: TMenuItem
@@ -5392,7 +5334,6 @@ object MainForm: TMainForm
     end
   end
   object UnitPopup: TPopupMenu
-    Images = dmMain.MenuImages_NewLook
     Left = 11
     Top = 135
     object RemoveFilefromprojectPopItem: TMenuItem
@@ -5422,7 +5363,6 @@ object MainForm: TMainForm
     end
   end
   object ProjectPopup: TPopupMenu
-    Images = dmMain.MenuImages_NewLook
     Left = 11
     Top = 104
     object NewunitinprojectPopItem: TMenuItem
@@ -5456,7 +5396,6 @@ object MainForm: TMainForm
     end
   end
   object ActionList: TActionList
-    Images = dmMain.MenuImages_NewLook
     Left = 472
     Top = 188
     object actViewCPU: TAction
@@ -6534,38 +6473,7 @@ object MainForm: TMainForm
       Action = actMsgClear
     end
   end
-  object CppParser: TCppParser
-    Enabled = True
-    ParseLocalHeaders = False
-    ParseGlobalHeaders = False
-    OnStartParsing = CppParserStartParsing
-    OnEndParsing = CppParserEndParsing
-    Left = 60
-    Top = 196
-  end
-  object CodeCompletion: TCodeCompletion
-    ShowCount = 100
-    Parser = CppParser
-    Color = clWhite
-    Width = 320
-    Height = 240
-    Enabled = True
-    MinWidth = 256
-    MinHeight = 128
-    MaxWidth = 0
-    MaxHeight = 0
-    OnResize = CodeCompletionResize
-    OnlyGlobals = False
-    Left = 60
-    Top = 228
-  end
-  object Shortcuts: TdevShortcuts
-    Filename = 'shortcuts.ini'
-    Left = 468
-    Top = 296
-  end
   object BrowserPopup: TPopupMenu
-    Images = dmMain.MenuImages_NewLook
     Left = 56
     Top = 100
     object mnuBrowserGotoDecl: TMenuItem
@@ -6617,7 +6525,6 @@ object MainForm: TMainForm
     end
   end
   object DebugPopup: TPopupMenu
-    Images = dmMain.MenuImages_NewLook
     OnPopup = DebugPopupPopup
     Left = 104
     Top = 100
@@ -6643,16 +6550,7 @@ object MainForm: TMainForm
     Left = 468
     Top = 248
   end
-  object CppPreprocessor: TCppPreprocessor
-    Left = 60
-    Top = 134
-  end
-  object CppTokenizer: TCppTokenizer
-    Left = 60
-    Top = 166
-  end
   object FolderPopup: TPopupMenu
-    Images = dmMain.MenuImages_NewLook
     Left = 12
     Top = 168
     object Addfolder2: TMenuItem

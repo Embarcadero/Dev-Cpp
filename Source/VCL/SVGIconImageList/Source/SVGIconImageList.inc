@@ -114,8 +114,8 @@
   {$DEFINE D10_4+}
 {$ENDIF}
 
-// Delphi 11 Alexandria
-{$IFDEF VER350}
+// Delphi 11 Alexandria and later
+{$IF CompilerVersion >= 35.0}
   {$DEFINE D2010+}
   {$DEFINE DXE+}
   {$DEFINE DXE2+}
