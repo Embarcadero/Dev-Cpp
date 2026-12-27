@@ -107,14 +107,39 @@ var
   dmMain: TdmMain;
 
 const
-  cDelphiStyle: array[0..8] of string = ('Windows','Windows10','Windows10 SlateGray','Windows10 Blue Whale','Windows10 BlackPearl','Glossy','Calypso','Flat UI Light','Material Patterns Blue');
+  // These indexes are persisted in [Options] Style and shared by both preview collections.
+  cDelphiStyle: array[0..8] of string = ('Windows','Windows10','Windows10 SlateGray','Windows10 Blue Whale','Windows10 BlackPearl','Glossy','Calypso','Flat UI Light','Light');
   cSVGColor: array[0..8] of string = ('None','clGrayText','clMoneyGreen','clSkyBlue','clGrayText','clGrayText','clGrayText','clGrayText','clGrayText');
+
+procedure ApplyUIStyle;
+
 implementation
 
 uses
-  devcfg, utils, version, math, MultiLangSupport;
+  devcfg, utils, version, math, MultiLangSupport, Vcl.Themes;
 
 {$R *.dfm}
+
+procedure ApplyUIStyle;
+var
+  Index: Integer;
+  Applied: Boolean;
+begin
+  Index := devData.Style;
+  Applied := False;
+  if (Index > 0) and (Index <= High(cDelphiStyle)) then
+    try
+      Applied := TStyleManager.TrySetStyle(cDelphiStyle[Index], False);
+    except
+      on ECustomStyleException do
+        Applied := False;
+    end;
+
+  if not Applied then begin
+    devData.Style := 0;
+    TStyleManager.SetStyle(TStyleManager.SystemStyle);
+  end;
+end;
 
 { TdmMain }
 

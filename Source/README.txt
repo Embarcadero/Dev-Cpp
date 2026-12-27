@@ -2,11 +2,16 @@
 
 To build devcpp a recent Delphi version is required (10.4 and onwards).
 
+Before building, check Custom_Styles in devcpp.dproj. Install any missing VCL
+styles from GetIt. On Delphi 13 Community Edition these may include Calypso,
+FlatUILight, Windows10BlackPearl and Windows10BlueWhale.
+
+The Light theme uses the bundled VCL file $(BDSCOMMONDIR)\Styles\Light.vsf.
+For a future FireMonkey port, use the separate Light.Style format and keep
+the same saved style index (8).
+
 The main executable devcpp.exe can be built using the following steps:
 
-	1) Install
-		VCL Style - Windows10BlueWhale from GetIt in the IDE.
-		https://getitnow.embarcadero.com/VCLStyle-Windows10BlueWhale-1.0/
 	1) Compile and install the following package(s):
 		Source\VCL\DevCpp.dpk
 		Source\VCL\SynEdit\Packages\Sydney\Delphi\SynEditDelphi.groupproj

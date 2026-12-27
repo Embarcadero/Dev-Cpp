@@ -1067,7 +1067,6 @@ begin
       ButtonChangeFont.ImageIndex := -1;
       ButtonChangeLanguage.ImageIndex := -1;
     end;
-    LoadStyle;
   //end;
 end;
 
@@ -3517,17 +3516,8 @@ begin
   finally
     Close;
   end;
-      //Load Delphi Style
-      if devData.StyleChange then
-      begin
-        if devData.Style > 0 then
-        begin
-          LoadThemeStyle;
-          LoadStyle;
-        end
-        else
-          Loadtheme;
-      end;
+  if devData.StyleChange then
+    LoadStyle;
 end;
 
 procedure TMainForm.actUpdatePageCount(Sender: TObject);
@@ -6427,15 +6417,7 @@ begin
   // Create icon themes
   devImageThemes := TDevImageThemeFactory.Create;
   devImageThemes.LoadFromDirectory(devDirs.Themes);
-  if devdata.Style > 0 then
-  begin
-    LoadThemeStyle;
-    LoadStyle;
-  end
-  else
-  begin
-    LoadTheme;
-  end;
+  LoadStyle;
 
   // Configure parser, code completion, class browser
   UpdateClassBrowsing;
@@ -6934,7 +6916,12 @@ var
   s: String;
   StyleS: String;
 begin
-  StyleS := IntToStr(devData.Style);
+  // Packman only supports indexes 0..3 and defaults to Windows 10 for other styles.
+  case devData.Style of
+    0..3: StyleS := IntToStr(devData.Style);
+  else
+    StyleS := '1';
+  end;
   s := IncludeTrailingBackslash(devDirs.Exec) + PACKMAN_PROGRAM;
   if FileExists(s) then
     ExecuteFileAsAdmin(s, '/style '+StyleS, IncludeTrailingBackslash(devDirs.Exec), SW_SHOW);
@@ -7290,7 +7277,13 @@ end;
 
 procedure TMainForm.LoadStyle;
 begin
-  TStyleManager.TrySetStyle(cDelphiStyle[devData.Style]);
+  ApplyUIStyle;
+  devData.StyleChange := False;
+  if devData.Style = 0 then
+    LoadTheme
+  else
+    LoadThemeStyle;
+
   LabelNumVersion.Font.Color := clRed;
   case devData.Style of
     2, 3, 4, 5, 6: ImageEmbarcadero.ImageIndex := 1;
