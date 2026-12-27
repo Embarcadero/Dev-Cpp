@@ -1,31 +1,92 @@
-1. Compiling devcpp.exe
+1. Compiling devcpp.exe for Dev-C++ 7.x (unreleased)
 
-To build devcpp a recent Delphi version is required (10.4 and onwards).
+Prerequisites
+-------------
 
-Before building, check Custom_Styles in devcpp.dproj. Install any missing VCL
-styles from GetIt. On Delphi 13 Community Edition these may include Calypso,
-FlatUILight, Windows10BlackPearl and Windows10BlueWhale.
+Use Delphi 10.4 or later with the Win32 VCL tools. Run the commands below
+from the repository root in Windows PowerShell 5.1 or PowerShell 7.
 
-The Light theme uses the bundled VCL file $(BDSCOMMONDIR)\Styles\Light.vsf.
-For a future FireMonkey port, use the separate Light.Style format and keep
-the same saved style index (8).
+The script uses the Delphi installation selected by BDS, or the newest
+registered installation with a Win32 compiler. Use -BdsRoot to select a
+specific RAD Studio installation and -BdsCommonDir to override the shared
+directory containing Styles.
 
-The main executable devcpp.exe can be built using the following steps:
+Checking and preparing dependencies
+-----------------------------------
 
-	1) Compile and install the following package(s):
+Check the styles listed in Source\devcpp.dproj and the three compiled
+resources without changing any files.
+
+    .\scripts\Install-Dependencies.ps1 -CheckOnly
+
+Run the script without flags to build missing or outdated resources locally.
+It reports missing styles and leaves package installation to you.
+
+    .\scripts\Install-Dependencies.ps1
+
+Delphi's Borland Resource Compiler (brcc32.exe) compiles DefaultFiles.rc,
+Icons.rc and VCL\vcl-styles-utils\Common\AwesomeFont.RC under Source.
+The build embeds the resulting .res files in devcpp.exe. If brcc32.exe
+produces an empty resource, try a shorter checkout path.
+
+VCL styles and GetIt
+--------------------
+
+The project requires eight .vsf files under $(BDSCOMMONDIR)\Styles.
+Delphi 13 Community Edition includes Glossy.vsf, Light.vsf, Windows10.vsf
+and Windows10SlateGray.vsf. The other four are available through GetIt.
+
+    Style file                  GetIt package ID
+    Calypso.vsf                 VCLStyle-Calypso
+    FlatUILight.vsf             VCLStyle-FlatUILight
+    Windows10BlackPearl.vsf     VCLStyle-Windows10BlackPearl
+    Windows10BlueWhale.vsf      VCLStyle-Windows10BlueWhale
+
+Install missing styles in Delphi's GetIt Package Manager, or review the
+package licenses and run the following command to accept them and install
+the missing packages. This also prepares the local resources.
+
+    .\scripts\Install-Dependencies.ps1 -AcceptLicenses
+
+GetIt 7 can fail on broad catalog searches or when its output is redirected.
+The script uses the package IDs above directly. Run it in a console without
+piping its output. If installation fails, search for the individual style
+in the IDE and select the VCL package.
+
+After installation, run the script again with -CheckOnly. In PowerShell,
+$LASTEXITCODE gives the result.
+
+    0   All required styles and resources are ready.
+    1   One or more dependencies still need attention.
+    2   The script could not locate Delphi or read the project configuration.
+
+Style migration in 7.x
+----------------------
+
+Light replaces Material Patterns Blue. Both the first-run wizard and the
+Appearance tab show a Light preview. Saved index 8 now selects Light without
+any changes to user settings. Flat UI Light remains at index 7 and still
+requires its own GetIt package.
+
+The runtime fallback to Windows Classic handles unavailable styles and
+invalid indexes. The build still requires all eight .vsf files.
+
+The Windows VCL build uses $(BDSCOMMONDIR)\Styles\Light.vsf. A future
+FireMonkey port should use the separate Light.Style format and keep index 8.
+
+Building in Delphi
+------------------
+
+	1) For form designer support, compile and install the following packages.
 		Source\VCL\DevCpp.dpk
 		Source\VCL\SynEdit\Packages\Sydney\Delphi\SynEditDelphi.groupproj
 		Source\VCL\ClassBrowsing\ClassBrowsing.dpk
 		Source\VCL\SVGIconImageList\Packages\D10_4\SVGIconImageListGroupPackages.groupproj
 
-	2) Compile resources by running the following script(s):
-		Source\CompileResources.bat
-		
-	3) Open the project file devcpp.dpr. Your IDE should not produce any 
-	   'Module Not Found' or 'Resource Not Found' errors when opening files, 
-	   compiling files or running devcpp.exe.
+	2) Open Source\devcpp.dproj. Select Win32 and Release, then choose
+	   Project > Build devcpp. The IDE writes devcpp.exe to the repository root.
 
-	4) It is advisable to run CleanSource.bat before commiting work, when you
+	3) It is advisable to run CleanSource.bat before committing work, when you
 	   get errors complaining about old versions of code or when you want to 
 	   diff the source folder.
 

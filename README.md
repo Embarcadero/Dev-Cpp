@@ -3,8 +3,7 @@ A fast, portable, simple, and free C/C++ IDE. Dev C++ has been downloaded over 6
 
 Embarcadero Dev-C++ is a new and improved fork (sponsored by Embarcadero) of Bloodshed Dev-C++ and Orwell Dev-C++. It is a full-featured Integrated Development Environment (IDE) and code editor for the C/C++ programming language. It uses Mingw port of GCC (GNU Compiler Collection) as its compiler. Embarcadero Dev-C++ can also be used in combination with Cygwin or any other GCC based compiler. Embarcadero Dev-C++ is built using the latest version of Embarcadero Delphi. Embarcadero Dev-C++ has a low memory footprint because it is a native Windows application and does not use Electron.
 
-Download the latest release:
-<https://github.com/Embarcadero/Dev-Cpp/releases>
+Dev-C++ 7.x is in development. [Earlier releases are available from Embarcadero](https://github.com/Embarcadero/Dev-Cpp/releases).
 
 Keystone Features:
  - C++17/C++20 (partial) support.
@@ -42,7 +41,45 @@ Supported Operating System:
 - Windows 8.1
 - Windows 10
 
+## Building from source
+
+To build the Dev-C++ IDE, use Delphi 10.4 or later with Win32 support. From the repository root, run these commands in Windows PowerShell 5.1 or PowerShell 7.
+
+```powershell
+# Check dependencies without changing any files.
+.\scripts\Install-Dependencies.ps1 -CheckOnly
+
+# Compile missing or outdated resources locally.
+.\scripts\Install-Dependencies.ps1
+```
+
+If the script reports missing VCL styles, install them in Delphi's GetIt Package Manager. To let the script install the missing packages and accept their licenses on your behalf, review the licenses first, then run this command in a console.
+
+```powershell
+.\scripts\Install-Dependencies.ps1 -AcceptLicenses
+```
+
+Run the script again with `-CheckOnly`. Once it reports that all dependencies are ready, open [Source/devcpp.dproj](Source/devcpp.dproj) in Delphi, select **Win32** and **Release**, and build the project. See the [build guide](Source/README.txt) for the package list, form designer setup, and GetIt troubleshooting.
+
 # Dev C++ Release Notes
+
+## Version 7.x (unreleased)
+
+### Added
+
+- The [PowerShell dependency script](scripts/Install-Dependencies.ps1) detects Delphi, checks the project's VCL styles, and compiles resources with the Borland Resource Compiler (`brcc32.exe`). Use `-CheckOnly` for a read-only check.
+
+### Changed
+
+- **Light** replaces **Material Patterns Blue**. Existing users who selected the old style automatically get Light. All other saved style selections keep their original indexes.
+- The first-run wizard and the Appearance tab both show the new Light preview.
+- Dev-C++ falls back to **Windows Classic** when the saved style is unavailable or its index is invalid.
+
+### Removed
+
+- The build no longer requires the Material Patterns Blue package from GetIt. Delphi includes `Light.vsf`.
+
+## Previous releases
 
 Version 6.3 - 30 January 2021
 
