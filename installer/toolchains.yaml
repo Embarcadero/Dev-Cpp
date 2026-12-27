@@ -1,0 +1,158 @@
+schemaVersion: 1
+
+# Paths are relative to a compiler installation, independent of the OS
+# running the packaging script.
+requiredTools:
+  windows:
+    - bin/gcc.exe
+    - bin/g++.exe
+    - bin/cpp.exe
+    - bin/gdb.exe
+    - bin/windres.exe
+    - bin/mingw32-make.exe
+    - bin/gprof.exe
+
+# The host runs the compiler. Targets describe the programs it can produce.
+# The machine unpacking these archives can run a different operating system.
+toolchains:
+  w64devkit:
+    enabled: true
+    name: w64devkit
+    version: "2.12.1"
+    compiler: gcc
+    compilerVersion: "16.2.0"
+    runtime: msvcrt
+    multilib: true
+    hostOS: windows
+    targetOS: windows
+    packages:
+      - host: x64
+        targets: [x86, x64]
+        format: 7z-sfx
+        root: "w64devkit"
+        url: https://github.com/skeeto/w64devkit/releases/download/v2.12.1/w64devkit-x64-2.12.1.7z.exe
+        sha256: "4b83a2d99084cd47a63d7845cfcf6cb21423a2b941ef59f7b17d152d82e3333a"
+        requiredFiles:
+          - include/windows.h
+          - lib/libkernel32.a
+          - lib32/libkernel32.a
+
+  winlibs:
+    enabled: true
+    name: WinLibs
+    version: "16.2.0-r3"
+    compiler: gcc
+    compilerVersion: "16.2.0"
+    runtime: ucrt
+    threads: posix
+    multilib: false
+    hostOS: windows
+    targetOS: windows
+    packages:
+      - host: x86
+        targets: [x86]
+        format: zip
+        root: "mingw32"
+        url: https://github.com/brechtsanders/winlibs_mingw/releases/download/16.2.0posix-23.1.3-14.0.0-ucrt-r3/winlibs-i686-posix-dwarf-gcc-16.2.0-mingw-w64ucrt-14.0.0-r3.zip
+        sha256: "27a564478b5642553d28e60afcf1e370543aa4b9751ec1deb7bbfbf2920d902d"
+        requiredFiles:
+          - i686-w64-mingw32/include/windows.h
+          - i686-w64-mingw32/lib/libkernel32.a
+      - host: x64
+        targets: [x64]
+        format: zip
+        root: "mingw64"
+        url: https://github.com/brechtsanders/winlibs_mingw/releases/download/16.2.0posix-23.1.3-14.0.0-ucrt-r3/winlibs-x86_64-posix-seh-gcc-16.2.0-mingw-w64ucrt-14.0.0-r3.zip
+        sha256: "3c69305081e4a647144339a936244fcf7d3d9e558319e1ad7be2cd2886d4b6a1"
+        requiredFiles:
+          - x86_64-w64-mingw32/include/windows.h
+          - x86_64-w64-mingw32/lib/libkernel32.a
+
+  mingw-builds:
+    enabled: true
+    name: MinGW-Builds
+    version: "16.2.0-rt_v14-rev1"
+    compiler: gcc
+    compilerVersion: "16.2.0"
+    runtime: ucrt
+    threads: posix
+    multilib: false
+    hostOS: windows
+    targetOS: windows
+    packages:
+      - host: x86
+        targets: [x86]
+        format: 7z
+        root: "mingw32"
+        url: https://github.com/niXman/mingw-builds-binaries/releases/download/16.2.0-rt_v14-rev1/i686-16.2.0-release-posix-dwarf-ucrt-rt_v14-rev1.7z
+        sha256: "f060413ae25d008797a50670b3a5c44055ab3e99af9bbe595135e29c71f9ac6a"
+        requiredFiles:
+          - i686-w64-mingw32/include/windows.h
+          - i686-w64-mingw32/lib/libkernel32.a
+      - host: x64
+        targets: [x64]
+        format: 7z
+        root: "mingw64"
+        url: https://github.com/niXman/mingw-builds-binaries/releases/download/16.2.0-rt_v14-rev1/x86_64-16.2.0-release-posix-seh-ucrt-rt_v14-rev1.7z
+        sha256: "26788998d615856a915e1eeacb0854fce87bc608fa9a0c16f96bcbfdcf3415c0"
+        requiredFiles:
+          - x86_64-w64-mingw32/include/windows.h
+          - x86_64-w64-mingw32/lib/libkernel32.a
+
+  tdm-gcc:
+    enabled: true
+    name: TDM-GCC
+    version: "10.3.0-2"
+    compiler: gcc
+    compilerVersion: "10.3.0"
+    runtime: msvcrt
+    multilib: true
+    hostOS: windows
+    targetOS: windows
+    # This 2021 release has no GitHub digest. GitHub and the project's
+    # SourceForge mirror delivered the same bytes. Read as NSIS data only.
+    packages:
+      - host: x86
+        targets: [x86, x64]
+        format: nsis-tar
+        root: ""
+        url: https://github.com/jmeubank/tdm-gcc/releases/download/v10.3.0-tdm64-2/tdm64-gcc-10.3.0-2.exe
+        sha256: "819c7a1f74d45ad04e10662e1a2c3124d13d9a2bca508847692251242cd455c3"
+        # The manifest lists the standalone download size (78,820 bytes).
+        # Pin the actual bundled component (78,928 bytes) from both mirrors.
+        componentHashes:
+          gcc-10.3.0-tdm-1-dw2-libgcc.tar.xz: "5f594f30b51b34304eee67fbc21f2dd44cf58ea84f2502c01a0579b973e37dca"
+        requiredFiles:
+          - x86_64-w64-mingw32/include/windows.h
+          - x86_64-w64-mingw32/lib/libkernel32.a
+          - x86_64-w64-mingw32/lib32/libkernel32.a
+          - bin/libiconv-2.dll
+          - bin/libintl-8.dll
+          - bin/libgcc_s_dw2-1.dll
+
+# Pinned extraction tools for the machine running Install-Toolchains.ps1.
+# The Windows archives are unpacked with bsdtar, never launched.
+sevenZip:
+  version: "26.06"
+  packages:
+    windows-x64:
+      url: https://github.com/ip7z/7zip/releases/download/26.06/7z2606-x64.exe
+      sha256: "9b697f65ecc2d9b0152f5ee96d72dde522a7827690349d9307935dacf40f42ec"
+    windows-arm64:
+      url: https://github.com/ip7z/7zip/releases/download/26.06/7z2606-arm64.exe
+      sha256: "036a00d478ef81f4b4b85fb37b0f934d558341f3f51aa7d36d2a26454740e625"
+    windows-x86:
+      url: https://github.com/ip7z/7zip/releases/download/26.06/7z2606.exe
+      sha256: "5e38f80c3752de43887e7a99ad10668c14bf64dcc929a636510b54616ea7dec7"
+    linux-x64:
+      url: https://github.com/ip7z/7zip/releases/download/26.06/7z2606-linux-x64.tar.xz
+      sha256: "2b539cf067b2ad48e1baa5093dbaa8818b73542d1222a0ffde9dc5f2922ea62e"
+    linux-arm64:
+      url: https://github.com/ip7z/7zip/releases/download/26.06/7z2606-linux-arm64.tar.xz
+      sha256: "edcc408aacce77da5223728f2eceb5e9f6dc713b8a9df934ad21e2a7f7560627"
+    macos-x64:
+      url: https://github.com/ip7z/7zip/releases/download/26.06/7z2606-mac-x64.tar.xz
+      sha256: "3af68b124052da7fc2a246c96b0bea6a68bfee389baa788f4cead1a133445586"
+    macos-arm64:
+      url: https://github.com/ip7z/7zip/releases/download/26.06/7z2606-mac.tar.xz
+      sha256: "b6f17920b4240940461dac8ef4009891881ac44d2a5ead625ede2ec8472185dd"

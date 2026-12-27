@@ -56,3 +56,6 @@ __history/
 *.~*
 MinGW64
 devcpp.exe
+
+# Generated build artifacts and dependencies
+/build/

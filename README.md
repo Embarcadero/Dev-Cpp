@@ -61,6 +61,58 @@ If the script reports missing VCL styles, install them in Delphi's GetIt Package
 
 Run the script again with `-CheckOnly`. Once it reports that all dependencies are ready, open [Source/devcpp.dproj](Source/devcpp.dproj) in Delphi, select **Win32** and **Release**, and build the project. See the [build guide](Source/README.txt) for the package list, form designer setup, and GetIt troubleshooting.
 
+## Distribution tooling
+
+Only distribution scripts that read YAML need the parser. Import [DistributionYaml.psm1](scripts/DistributionYaml.psm1)
+and call `Read-DistributionYaml -Path <file>` with a UTF-8 file containing one YAML mapping.
+On first use, PowerShellGet saves the pinned version of `powershell-yaml` from PSGallery
+under `build\dependencies\` in this checkout. Subsequent reads work offline.
+
+To prepare the cache ahead of time or verify it without downloading anything, run these commands from the repository root.
+
+```powershell
+.\scripts\Install-DistributionDependencies.ps1
+.\scripts\Install-DistributionDependencies.ps1 -CheckOnly
+```
+
+If Windows PowerShell 5.1 prompts for a NuGet provider, you can prepare the cache with PowerShell 7 and use it from either shell.
+
+### Installing compiler toolchains
+
+The optional [toolchain installer](scripts/Install-Toolchains.ps1) prepares local compiler
+distributions for packaging. Building the IDE in Delphi does not require this step.
+Run the following commands from the repository root.
+
+```powershell
+# List the pinned versions or preview an installation.
+./scripts/Install-Toolchains.ps1 -List
+./scripts/Install-Toolchains.ps1 -All -WhatIf
+
+# Install a selection, or install all enabled distributions.
+./scripts/Install-Toolchains.ps1 -Toolchain w64devkit,winlibs
+./scripts/Install-Toolchains.ps1 -All
+
+# Verify installed files without downloading or modifying anything.
+./scripts/Install-Toolchains.ps1 -All -CheckOnly
+```
+
+[toolchains.yaml](installer/toolchains.yaml) pins w64devkit, WinLibs, MinGW-Builds and TDM-GCC.
+The installer checks SHA-256 before extraction and stages each distribution under
+`build/toolchains/<id>/<version>/<host>/`. The host identifies the architecture of the
+compiler executable. Both w64devkit and TDM-GCC can target x86 and x64 from one installation.
+WinLibs and MinGW-Builds have a separate installation for each architecture.
+
+Use `-Offline` to reuse the YAML parser and archives cached under `build/`. Add `-Force` to
+reinstall an existing version. The installer replaces a managed version only after checking
+all its packages. It leaves the system PATH unchanged. A failed check or installation returns
+exit code 1. Verification checks installation records and hashes of required files without
+running the compilers.
+
+For cross-platform packaging, the script selects 7-Zip for the machine unpacking the files.
+Use Windows PowerShell 5.1 or PowerShell 7 on Windows with the system `tar.exe` (bsdtar).
+PowerShell 7 on Linux and macOS has extraction packages configured for x64 and ARM64 and
+requires `tar` with XZ and LZMA support. All compiler packages currently target Windows.
+
 # Dev C++ Release Notes
 
 ## Version 7.x (unreleased)
