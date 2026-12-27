@@ -1,0 +1,83 @@
+name: Build environment
+
+on:
+  push:
+    branches: [build-pipeline-001, master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Windows x64
+    runs-on: windows-2022
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Inspect runner environment
+        run: |
+          Write-Host "$($PSVersionTable.OS) ($env:RUNNER_ARCH)"
+          Write-Host "PowerShell $($PSVersionTable.PSVersion)"
+          if (!$IsWindows -or $env:RUNNER_ARCH -ne 'X64' -or $PSVersionTable.PSVersion.Major -lt 7) {
+            throw 'Expected a Windows x64 runner with PowerShell 7.'
+          }
+
+      - name: Install distribution dependencies
+        id: distribution
+        run: ./scripts/Install-DistributionDependencies.ps1
+
+      - name: Install w64devkit
+        id: toolchain
+        run: ./scripts/Install-Toolchains.ps1 -Toolchain w64devkit
+
+      - name: Verify distribution dependencies
+        id: check_distribution
+        run: ./scripts/Install-DistributionDependencies.ps1 -CheckOnly
+
+      - name: Verify w64devkit
+        id: check_toolchain
+        run: ./scripts/Install-Toolchains.ps1 -Toolchain w64devkit -CheckOnly
+
+      - name: Verify executable versions
+        id: tools
+        run: |
+          $versions = ./scripts/Test-BuildEnvironment.ps1
+          $versions | Format-Table -AutoSize
+          "versions=$($versions | ConvertTo-Json -Compress)" >> $env:GITHUB_OUTPUT
+
+      - name: Generate build summary
+        if: always()
+        env:
+          VERSIONS: ${{ steps.tools.outputs.versions }}
+        run: |
+          @(
+            '## Windows build environment'
+            "$($PSVersionTable.OS) ($env:RUNNER_ARCH), PowerShell $($PSVersionTable.PSVersion)"
+            ''
+            '| Check | Result |'
+            '| --- | --- |'
+            '| Install distribution dependencies | ${{ steps.distribution.outcome }} |'
+            '| Install w64devkit | ${{ steps.toolchain.outcome }} |'
+            '| Verify distribution dependencies | ${{ steps.check_distribution.outcome }} |'
+            '| Verify w64devkit | ${{ steps.check_toolchain.outcome }} |'
+            '| Verify executable versions | ${{ steps.tools.outcome }} |'
+            if ($env:VERSIONS) {
+              ''
+              '| Dependency | Version |'
+              '| --- | --- |'
+              foreach ($item in ($env:VERSIONS | ConvertFrom-Json)) {
+                "| $($item.Name) | $($item.Version) |"
+              }
+            }
+          ) >> $env:GITHUB_STEP_SUMMARY
