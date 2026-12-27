@@ -92,6 +92,7 @@ type
     function Validate: boolean; // returns true if valid
     function ValidateDirs: boolean; // idem
     function ValidateExes: boolean; // idem
+    function FindBinFile(const FileName: String): String;
   public
     constructor Create; overload; // create empty shell
     constructor Create(const CompilerFolder: String); overload; // create, and let if configure itself
@@ -113,6 +114,7 @@ type
     function GetCompilerOutput(const BinDir, BinFile, Input: String): String;
 
     // Executables
+    function ResolveDebuggerPath: String;
     property gccName: String read fgccName write fgccName;
     property gppName: String read fgppName write fgppName;
     property makeName: String read fmakeName write fmakeName;
@@ -1822,27 +1824,40 @@ begin
   end;
 end;
 
+function TdevCompilerSet.FindBinFile(const FileName: String): String;
+var
+  Dir, Candidate: String;
+begin
+  Result := '';
+  if FileName = '' then
+    Exit;
+
+  for Dir in fBinDir do begin
+    if Dir = '' then
+      Continue;
+    Candidate := TPath.Combine(Dir, FileName, False);
+    if FileExists(Candidate) then
+      Exit(ExpandFileName(Candidate));
+  end;
+end;
+
+function TdevCompilerSet.ResolveDebuggerPath: String;
+begin
+  Result := FindBinFile(fgdbName);
+  // Older 32-bit profiles hardcoded gdb32.exe. Keep the saved name for older toolchains.
+  if (Result = '') and SameText(fgdbName, GDB32_PROGRAM) and (GetOption('-') = 1) then
+    Result := FindBinFile(GDB_PROGRAM);
+end;
+
 function TdevCompilerSet.ValidateExes: boolean;
 var
   msg: String;
   I: integer;
 
-  function FindFile(dirlist: TStringList; const FileName: String): boolean;
-  var
-    i: integer;
+  function Missing(const FileName: String): boolean;
   begin
-    result := false;
-    if FileName = '' then begin
-      Result := True;
-      Exit;
-    end; // Accept if filename is empty (when no binary is set)
-
-    for I := 0 to dirlist.Count - 1 do begin
-      if FileExists(dirlist[i] + pd + FileName) then begin
-        result := true;
-        Exit;
-      end;
-    end;
+    // Empty names indicate that no executable was configured.
+    Result := (FileName <> '') and (FindBinFile(FileName) = '');
   end;
 begin
   result := true;
@@ -1853,22 +1868,22 @@ begin
 
   // now check some exes
   msg := '';
-  if not FindFile(fBinDir, fgccName) then begin
+  if Missing(fgccName) then begin
     msg := msg + Format(Lang[ID_COMPVALID_BINNOTFOUND], [Lang[ID_COMPVALID_CCOMP], fgccName]) + #13#10;
   end;
-  if not FindFile(fBinDir, fgppName) then begin
+  if Missing(fgppName) then begin
     msg := msg + Format(Lang[ID_COMPVALID_BINNOTFOUND], [Lang[ID_COMPVALID_CPPCOMP], fgppName]) + #13#10;
   end;
-  if not FindFile(fBinDir, fgdbName) then begin
+  if (fgdbName <> '') and (ResolveDebuggerPath = '') then begin
     msg := msg + Format(Lang[ID_COMPVALID_BINNOTFOUND], [Lang[ID_COMPVALID_DEBUGGER], fgdbName]) + #13#10;
   end;
-  if not FindFile(fBinDir, fgprofName) then begin
+  if Missing(fgprofName) then begin
     msg := msg + Format(Lang[ID_COMPVALID_BINNOTFOUND], [Lang[ID_COMPVALID_PROFILER], fgprofName]) + #13#10;
   end;
-  if not FindFile(fBinDir, fmakeName) then begin
+  if Missing(fmakeName) then begin
     msg := msg + Format(Lang[ID_COMPVALID_BINNOTFOUND], [Lang[ID_COMPVALID_MAKE], fmakeName]) + #13#10;
   end;
-  if not FindFile(fBinDir, fwindresName) then begin
+  if Missing(fwindresName) then begin
     msg := msg + Format(Lang[ID_COMPVALID_BINNOTFOUND], [Lang[ID_COMPVALID_WINDRES], fwindresName]) + #13#10;
   end;
   if msg <> '' then begin
@@ -2303,8 +2318,9 @@ begin
         if FindOption('-', option, index) then // -m is used my -mINSTRUCTIONSET, so use - instead
           SetOption(option, 1);
 
-        // Hack fix, but works...
-        fgdbName := GDB32_PROGRAM;
+        // Keep the inherited GDB unless this toolchain ships a dedicated 32-bit debugger.
+        if FindBinFile(GDB32_PROGRAM) <> '' then
+          fgdbName := GDB32_PROGRAM;
         for I := fLibDir.Count - 1 downto 0 do
           if DirectoryExists(fLibDir[i] + '32') then
             fLibDir[i] := fLibDir[i] + '32'

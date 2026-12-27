@@ -120,7 +120,18 @@ var
   GDBFile, GDBCommand: String;
   CompilerSet: TdevCompilerSet;
 begin
-  Executing := true;
+  CompilerSet := devCompilerSets.CompilationSet;
+  if not Assigned(CompilerSet) or (CompilerSet.BinDir.Count = 0) then begin
+    MessageDlg(Lang[ID_ERR_GDBNOUTFOUND], mtError, [mbOK], 0);
+    Exit;
+  end;
+
+  GDBFile := CompilerSet.ResolveDebuggerPath;
+  if GDBFile = '' then begin
+    MessageDlg(Format(Lang[ID_COMPVALID_BINNOTFOUND], [Lang[ID_COMPVALID_DEBUGGER], CompilerSet.gdbName]),
+      mtError, [mbOK], 0);
+    Exit;
+  end;
 
   // Set up the security attributes struct.
   sa.nLength := sizeof(TSecurityAttributes);
@@ -148,22 +159,14 @@ begin
   si.hStdError := fOutputwrite;
   si.wShowWindow := SW_HIDE;
 
-  // Use the GDB provided in the project if needed
-  CompilerSet := devCompilerSets.CompilationSet;
+  GDBCommand := '"' + GDBFile + '"' + ' --annotate=2 --silent';
+  if not CreateProcess(PChar(GDBFile), PChar(GDBCommand), nil, nil, true, CREATE_NEW_CONSOLE, nil, nil, si, pi) then begin
+    MessageDlg(Format(Lang[ID_ERR_ERRORLAUNCHINGGDB], [GDBFile, SysErrorMessage(GetLastError)]), mtError,
+      [mbOK], 0);
+    Exit;
+  end;
 
-  // Assume it's present in the first bin dir
-  if CompilerSet.BinDir.Count > 0 then begin
-    GDBFile := CompilerSet.BinDir[0] + pd + CompilerSet.gdbName;
-    GDBCommand := '"' + GDBFile + '"' + ' --annotate=2 --silent';
-    if not CreateProcess(nil, PChar(GDBCommand), nil, nil, true, CREATE_NEW_CONSOLE, nil, nil, si, pi) then begin
-      MessageDlg(Format(Lang[ID_ERR_ERRORLAUNCHINGGDB], [GDBFile, SysErrorMessage(GetLastError)]), mtError,
-        [mbOK], 0);
-      Executing := false;
-      Exit;
-    end;
-  end else
-    MessageDlg(Lang[ID_ERR_GDBNOUTFOUND], mtError, [mbOK], 0);
-
+  Executing := true;
   fProcessID := pi.hProcess;
 
   // Create a thread that will read GDB output.
